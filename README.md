@@ -11,7 +11,7 @@ What the app does:
   calculated in the app with the saved model on the 570 test customers.
 - **How it works:** the Pipeline, the new features and the limitations.
 
-**Live app:** _paste the Streamlit link here after deploying_
+**Live app:** https://team25-churn.streamlit.app/
 
 ## Model
 
