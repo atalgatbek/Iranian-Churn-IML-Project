@@ -11,8 +11,12 @@
     max-width: 1280px;
     padding: 0 clamp(22px, 5vw, 68px) 2rem;
 }
-[data-testid="stHeader"] {background: transparent; height: 0;}
-[data-testid="stToolbar"] {top: 4px;}
+/* Streamlit Cloud places a transparent, full-width toolbar over the tabs. */
+[data-testid="stHeader"] {background: transparent; height: 0; pointer-events: none;}
+[data-testid="stToolbar"] {top: 4px; pointer-events: none;}
+[data-testid="stHeader"] :is(button, a, [role="button"], [role="menuitem"]) {
+    pointer-events: auto;
+}
 .mast, .brand, .between, .dial, .summary dl > div, .right {
     display: flex;
     align-items: center;
