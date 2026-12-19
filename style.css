@@ -1,0 +1,268 @@
+/* Relay — ink, signal orange and uncoated paper. */
+:root {
+    --mast-height: 74px;
+    --ink: #18292d;
+    --muted: #5b6869;
+    --line: #d4d7cf;
+    --orange: #ec5825;
+    --mono: "Geist Mono", Consolas, monospace;
+}
+[data-testid="stMainBlockContainer"] {
+    max-width: 1280px;
+    padding: 0 clamp(22px, 5vw, 68px) 2rem;
+}
+[data-testid="stHeader"] {background: transparent; height: 0;}
+[data-testid="stToolbar"] {top: 4px;}
+.mast, .brand, .between, .dial, .summary dl > div, .right {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.mast {height: var(--mast-height); border-bottom: 1px solid var(--line);}
+.brand {font-size: 27px; letter-spacing: -1.45px; font-weight: 700;}
+.mark {display: flex; align-items: center; gap: 3px; transform: skew(-15deg);}
+.mark i {display: block; width: 5px; height: 12px; background: var(--orange);}
+.mark i:nth-child(2) {height: 22px;}
+.mark i:nth-child(3) {height: 30px;}
+.mark i:last-child {height: 19px;}
+.credit {font-size: 14px; font-weight: 600;}
+.credit span {
+    margin-left: 10px;
+    padding-left: 12px;
+    border-left: 1px solid #c6ccc5;
+    font: 12px var(--mono);
+    color: var(--muted);
+    text-transform: uppercase;
+}
+.st-key-navigation [role="tablist"] {
+    justify-content: center;
+    column-gap: clamp(24px, 3vw, 44px);
+}
+.st-key-navigation [role="tab"] {
+    padding: 0;
+    height: var(--mast-height);
+    color: var(--muted);
+}
+.st-key-navigation [role="tab"] p {font-size: 15px; font-weight: 500;}
+.st-key-navigation [role="tab"][aria-selected="true"] {color: var(--ink);}
+.st-key-navigation [role="tab"][aria-selected="true"] p {font-weight: 600;}
+.st-key-navigation [role="tab"]:hover {color: #c74716;}
+.st-key-navigation [role="tabpanel"] {padding-top: 0;}
+@media (min-width: 980px) {
+    .st-key-navigation {margin-top: calc(-1 * var(--mast-height) - 1rem);}
+    .st-key-navigation [role="tablist"] {margin: auto; max-width: 58%;}
+}
+.landscape {
+    background: url("app/static/relay-ridge.png") right bottom / 51% auto no-repeat;
+    min-height: clamp(144px, 13vw, 175px);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    border-bottom: 1px solid #bfc6bf;
+    margin-bottom: 14px;
+}
+.headline, .page-title {
+    font-size: clamp(34px, 3.65vw, 50px);
+    line-height: 1.09;
+    letter-spacing: -.055em;
+    font-weight: 600;
+}
+.landscape p, .page-sub {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 11px 0 0;
+    max-width: min(455px, 48%);
+}
+.page-title {font-size: 38px; margin: 36px 0 12px;}
+.page-sub {max-width: 700px; margin: 0 0 15px;}
+
+/* Customer inputs */
+.st-key-chooser {padding-bottom: 20px; border-bottom: 1px solid var(--line);}
+.st-key-editor [data-testid="stWidgetLabel"] p {font-size: 14px; font-weight: 500;}
+.st-key-editor [data-testid="stTooltipIcon"] {opacity: .7;}
+.st-key-editor [data-testid="stNumberInput"] input {
+    font-family: var(--mono);
+    font-size: 14px;
+}
+.st-key-editor [role="radio"] {background: #fff; min-height: 2.5rem; flex: 1;}
+.st-key-editor [data-testid="stButtonGroup"] button[aria-checked="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+.st-key-editor [data-testid="stButtonGroup"] button[aria-checked="true"] p {color: white;}
+.st-key-editor [data-testid="stButtonGroup"] button p {font-size: 14px;}
+.st-key-profile, .st-key-usage {gap: 10px;}
+.st-key-profile > div:first-child, .st-key-usage > div:first-child {padding-bottom: 5px;}
+.st-key-editor [data-testid="stMarkdownContainer"] p:has(strong) {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.st-key-editor [data-testid="stMarkdownContainer"] strong {
+    font-size: 19px;
+    letter-spacing: -.035em;
+    color: var(--ink);
+    font-weight: 600;
+}
+.st-key-editor [data-testid="stMarkdownContainer"] span[role="img"] {
+    font-size: 22px;
+    color: #d74919;
+}
+
+/* Prediction instrument */
+.st-key-receiver {
+    background: #182a2e;
+    border-radius: 14px;
+    padding: clamp(20px, 2vw, 30px);
+    color: #fcfbf6;
+    gap: 20px;
+}
+.dial {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #3b4a4c;
+}
+.dial strong {font-size: 18px; letter-spacing: -.025em; font-weight: 600;}
+.dial span, .summary .between span {font: 12px var(--mono); color: #becbca;}
+.wave {
+    height: 106px;
+    background:
+        url("app/static/signal.png") center / 100% 100% no-repeat,
+        repeating-linear-gradient(90deg, #b6d7d00f 0 1px, transparent 1px 19px),
+        repeating-linear-gradient(0deg, #b6d7d00f 0 1px, transparent 1px 19px);
+    margin: 0 0 16px;
+}
+.verdict {font-size: clamp(26px, 2.35vw, 34px); font-weight: 500; letter-spacing: -.045em; line-height: 1.16;}
+.standby p, .result p, .summary p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #c2cece;
+    margin: 8px 0 0;
+}
+.st-key-receiver [data-testid="stBaseButton-primary"] {
+    background: #ff713c;
+    color: #151f21;
+    border: none;
+    min-height: 48px;
+    transition: background .15s ease;
+}
+.st-key-receiver [data-testid="stBaseButton-primary"] p {font-size: 16px; font-weight: 600;}
+.st-key-receiver [data-testid="stBaseButton-primary"]:hover {background: #ff8757;}
+.st-key-receiver [data-testid="stBaseButton-primary"]:focus-visible {outline: 2px solid white;}
+.score {font-family: var(--mono); font-size: 13px; margin: 20px 0 9px;}
+.meter {display: flex; gap: 5px; margin-bottom: 15px;}
+.meter i {height: 17px; flex: 1; background: #88d4bc; border-radius: 2px;}
+.meter i.left {background: #ff844f;}
+.truth {border-top: 1px solid #425054; margin-top: 18px; padding-top: 14px; font-size: 14px;}
+.truth .label-green {color: #98e4c9;}
+.truth .label-red {color: #ff9976;}
+.summary {padding: 12px 3px 0;}
+.summary strong, .head, .section-title {font-size: 18px; font-weight: 600; letter-spacing: -.03em;}
+.summary .between span {color: var(--muted);}
+.summary dl {margin: 12px 0; padding: 0;}
+.summary dl > div {padding: 10px 0; border-top: 1px solid var(--line);}
+.summary dt {font-size: 14px; font-weight: 400;}
+.summary dd {font: 15px var(--mono); margin: 0;}
+.summary p {color: var(--muted); font-size: 13px;}
+.list {margin-top: 8px;}
+.head {margin-bottom: 12px;}
+.list .row {border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px;}
+.list .right {font: 12px var(--mono);}
+.list .label-red {color: #ac3510;}
+.list .label-green {color: #126350;}
+.flip {width: 40px; color: #b64017; text-align: right;}
+.flip.none, .meta {color: var(--muted);}
+
+/* Batch and model reports */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin: 6px 0;
+    padding: 20px 0;
+    border-block: 1px solid var(--line);
+}
+.kpi .value {font-size: 32px; font-weight: 600; letter-spacing: -.04em;}
+.kpi .sub, .kpi .label {font-size: 14px; color: var(--muted);}
+.callout {padding: 12px 18px; border-left: 3px solid var(--orange); background: #f5eee2;}
+.stHtml .pipeline {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    list-style: none;
+    background: var(--ink);
+    color: #c2cece;
+    padding: 22px 0;
+    border-radius: 10px;
+    margin: 0 0 16px;
+}
+.stHtml .pipeline li {
+    font-size: 14px;
+    margin: 0;
+    padding: 0 20px;
+    border-left: 1px solid #425054;
+}
+.pipeline li:first-child {border: 0;}
+.pipeline strong {display: block; margin-bottom: 3px; font-weight: 600; color: #fff;}
+.pipeline li:last-child strong {color: #ff8855;}
+.footer {margin-top: 30px; border-top: 1px solid var(--line); padding-top: 16px; font-size: 12px; color: var(--muted);}
+
+@media (min-width: 980px) and (max-height: 810px) {
+    :root {--mast-height: 60px;}
+    .landscape {min-height: 124px; background-size: min(51%, 480px) auto; margin-bottom: 6px;}
+    .headline {font-size: 38px;}
+    .landscape p {font-size: 15px; margin-top: 6px;}
+    .st-key-chooser {padding-bottom: 10px;}
+    .st-key-profile, .st-key-usage {gap: 6px;}
+    .st-key-receiver {padding: 21px; gap: 14px;}
+    .wave {height: 84px; margin-bottom: 10px;}
+    .summary {padding-top: 0;}
+    .summary dl > div {padding: 7px 0;}
+}
+@media (max-width: 979px) {
+    .mast {height: 62px;}
+    .st-key-navigation [role="tablist"] {justify-content: flex-start;}
+    .st-key-navigation [role="tab"] {height: 40px;}
+    .landscape {background-size: 49% auto;}
+    [data-testid="stHorizontalBlock"]:has(.st-key-editor) {gap: 26px;}
+    .st-key-chooser [data-testid="stHorizontalBlock"] {gap: 10px;}
+    .st-key-editor [data-testid="stButtonGroup"] button p {font-size: 13px;}
+    .st-key-editor [role="radio"] {padding-inline: 4px;}
+    .dial span {font-size: 11px;}
+    .dial strong {font-size: 16px;}
+    .stHtml .pipeline {grid-template-columns: 1fr; padding: 6px 20px;}
+    .stHtml .pipeline li {border: 0; padding: 12px 0;}
+    .stHtml .pipeline li + li {border-top: 1px solid #425054;}
+    .pipeline strong {display: inline-block; width: 50%; margin: 0;}
+    .headline {font-size: 32px;}
+    .landscape p {font-size: 14px; max-width: 49%;}
+}
+@media (max-width: 899px) {
+    [data-testid="stHorizontalBlock"]:has(.st-key-editor) > [data-testid="stColumn"] {
+        flex-basis: 100%;
+        width: 100%;
+    }
+    .wave {background-size: contain, auto, auto;}
+}
+@media (max-width: 740px) {
+    [data-testid="stMainBlockContainer"] {padding-inline: 18px;}
+    .brand {font-size: 24px;}
+    .credit {font-size: 12px;}
+    .credit span {font-size: 10px;}
+    .st-key-navigation [role="tablist"] {column-gap: 12px; justify-content: space-between;}
+    .st-key-navigation [role="tab"] p {font-size: clamp(11px, 3.25vw, 13px); white-space: nowrap;}
+    .landscape {
+        padding: 24px 0 clamp(82px, 24vw, 135px);
+        background-size: min(100%, 535px) auto;
+        margin-bottom: 2px;
+    }
+    .landscape p {max-width: 100%;}
+    .page-title, .headline {font-size: 32px;}
+    .kpi-grid {grid-template-columns: 1fr 1fr;}
+    .st-key-usage {padding-top: 12px; border-top: 1px solid var(--line);}
+    .st-key-receiver {padding: 20px;}
+    .list .row {font-size: 13px;}
+}

@@ -1,31 +1,33 @@
 @echo off
-rem Team 25 - runs the churn app on this laptop (backup for the exam).
-rem First run needs internet (installs the libraries, 2-3 minutes). After that it works offline.
+setlocal
 cd /d "%~dp0"
-set "ENV=%USERPROFILE%\team25_churn_env"
-
-if not exist "%ENV%\Scripts\python.exe" (
-    echo First run: creating a Python environment in %ENV% ...
-    "%USERPROFILE%\anaconda3\python.exe" -m venv "%ENV%" || goto :error
-    echo Installing streamlit, scikit-learn, pandas, numpy, joblib ...
-    "%ENV%\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt || goto :error
+if exist ".venv\Scripts\python.exe" goto install
+for %%V in (3.14 3.13 3.12) do (
+    py -%%V -c "import sys" >nul 2>&1
+    if not errorlevel 1 (
+        py -%%V -m venv .venv || goto failed
+        goto install
+    )
 )
-
-rem Skip Streamlit's first-run e-mail question
-if not exist "%USERPROFILE%\.streamlit\credentials.toml" (
-    mkdir "%USERPROFILE%\.streamlit" 2>nul
-    > "%USERPROFILE%\.streamlit\credentials.toml" echo [general]
-    >> "%USERPROFILE%\.streamlit\credentials.toml" echo email = ""
+python -c "import sys; sys.exit(not (312 <= sys.version_info.major*100+sys.version_info.minor <= 314))" >nul 2>&1
+if errorlevel 1 (
+    echo Install Python 3.12, 3.13 or 3.14 and add it to PATH.
+    goto failed
 )
-
-echo.
-echo Starting the app. It opens in the browser at http://localhost:8501
-echo Keep this window open. Close it to stop the app.
-"%ENV%\Scripts\python.exe" -m streamlit run app.py --browser.gatherUsageStats false
+python -m venv .venv || goto failed
+:install
+if exist ".venv\installed.txt" (
+    fc /b requirements.txt .venv\installed.txt >nul
+    if not errorlevel 1 goto run
+)
+echo Installing dependencies. First launch requires internet.
+".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt || goto failed
+copy /y requirements.txt .venv\installed.txt >nul
+:run
+".venv\Scripts\python.exe" launch_relay.py
+if errorlevel 1 goto failed
+exit /b 0
+:failed
+echo Relay could not start. See the error above.
 pause
-exit /b
-
-:error
-echo.
-echo Something went wrong. Take a screenshot of this window and send it to Claude.
-pause
+exit /b 1

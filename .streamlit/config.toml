@@ -10,25 +10,25 @@ gatherUsageStats = false
 
 [theme]
 base = "light"
-primaryColor = "#18181B"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F4F5"
-textColor = "#09090B"
-linkColor = "#4F46E5"
-codeTextColor = "#3F3F46"
-codeBackgroundColor = "#F4F4F5"
-borderColor = "#E4E4E7"
-dataframeBorderColor = "#E4E4E7"
+primaryColor = "#CF4316"
+backgroundColor = "#F9F8F3"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#18292D"
+linkColor = "#D9491B"
+codeTextColor = "#344449"
+codeBackgroundColor = "#E9E7E0"
+borderColor = "#CFD3CD"
+dataframeBorderColor = "#CFD3CD"
 dataframeHeaderBackgroundColor = "#FAFAFA"
 showWidgetBorder = true
-baseRadius = "0.6rem"
-buttonRadius = "0.6rem"
+baseRadius = "0.4rem"
+buttonRadius = "0.4rem"
 baseFontSize = 15
 font = "Geist, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 headingFont = "Geist, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 headingFontWeights = 600
 codeFont = "'Geist Mono', ui-monospace, Consolas, monospace"
-chartCategoricalColors = ["#4F46E5", "#A1A1AA", "#0EA5E9", "#F59E0B"]
+chartCategoricalColors = ["#D9491B", "#788787", "#0EA5E9", "#F59E0B"]
 
 [[theme.fontFaces]]
 family = "Geist"
